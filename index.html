@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethereum 交互工具</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Ethereum 交互工具</h1>
+
+        <!-- 连接钱包 -->
+        <div class="section">
+            <h2>1. 连接钱包</h2>
+            <button id="connectWallet" class="btn">连接 MetaMask</button>
+            <div id="walletInfo"></div>
+
+            <!-- 网络切换 -->
+            <div class="input-group" style="margin-top: 20px;">
+                <label>切换网络:</label>
+                <select id="networkSelect" class="network-select">
+                    <option value="">-- 选择网络 --</option>
+                    <option value="1">Ethereum 主网 (不推荐)</option>
+                    <option value="11155111">Sepolia 测试网 (推荐)</option>
+                    <option value="5">Goerli 测试网</option>
+                    <option value="17000">Holesky 测试网</option>
+                    <option value="80001">Polygon Mumbai 测试网</option>
+                    <option value="421614">Arbitrum Sepolia 测试网</option>
+                </select>
+                <button id="switchNetwork" class="btn" style="margin-top: 10px;">切换网络</button>
+            </div>
+        </div>
+
+        <!-- 16进制数据转换 -->
+        <div class="section">
+            <h2>2. 16进制数据转换</h2>
+            <div class="input-group">
+                <label>文本转16进制:</label>
+                <input type="text" id="textInput" placeholder="输入文本">
+                <button id="textToHex" class="btn">转换为16进制</button>
+                <div class="result" id="hexResult"></div>
+            </div>
+            <div class="input-group">
+                <label>16进制转文本:</label>
+                <input type="text" id="hexInput" placeholder="输入16进制 (0x开头)">
+                <button id="hexToText" class="btn">转换为文本</button>
+                <div class="result" id="textResult"></div>
+            </div>
+        </div>
+
+        <!-- 发送数据到链上 -->
+        <div class="section">
+            <h2>3. 发送16进制数据到测试链</h2>
+            <div class="input-group">
+                <label>接收地址:</label>
+                <input type="text" value="0x0000000000000000000000000000000000000000" id="recipientAddress" placeholder="0x...">
+            </div>
+            <div class="input-group">
+                <label>16进制数据:</label>
+                <textarea id="dataToSend" placeholder="0x..." rows="3"></textarea>
+            </div>
+            <div class="input-group">
+                <label>发送金额 (ETH):</label>
+                <input type="text" id="ethAmount" placeholder="0.001" value="0">
+            </div>
+            <button id="sendData" class="btn">发送交易</button>
+            <div class="result" id="txResult"></div>
+        </div>
+
+        <!-- 查询交易数据 -->
+        <div class="section">
+            <h2>4. 查询交易数据</h2>
+            <div class="input-group">
+                <label>交易哈希:</label>
+                <input type="text" id="txHash" placeholder="0x...">
+                <button id="queryTx" class="btn">查询交易</button>
+            </div>
+            <div class="result" id="queryResult"></div>
+        </div>
+
+        <!-- 查看账户交易列表 -->
+        <div class="section">
+            <h2>5. 账户交易列表</h2>
+            <div class="input-group">
+                <label>查询地址:</label>
+                <input type="text" id="accountAddress" placeholder="0x... (留空查询当前账户)">
+                <button id="getTxList" class="btn">获取交易列表</button>
+            </div>
+            <div class="result" id="txListResult"></div>
+        </div>
+    </div>
+
+    <script type="module" src="/main.js"></script>
+</body>
+</html>
